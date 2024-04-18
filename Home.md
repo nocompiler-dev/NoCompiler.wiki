@@ -1,5 +1,12 @@
 Welcome to the MyDisassembler wiki!
 
+x86-64の命令は一般的に以下のような構成となっている。
+
+```
+|prefix | REX prefix  |     opecode      |   ModR/M    |   SIB       |     address offset     |      immediate         |
+------------------------------------------------------------------------------------------------------------------------
+|       | 0 or 1 byte | 1, 2, or 3 bytes | 0 or 1 byte | 0 or 1 byte | 0, 1, 2, 3, or 4 bytes | 0, 1, 2, 3, or 4 bytes |
+```
 ## Useful Resources
 
 - [x86_64 機械語入門](https://tanakamura.github.io/pllp/docs/x8664_language.html)
