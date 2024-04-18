@@ -7,6 +7,28 @@ x86-64の命令は一般的に以下のような構成となっている。
 ------------------------------------------------------------------------------------------------------------------------
 |       | 0 or 1 byte | 1, 2, or 3 bytes | 0 or 1 byte | 0 or 1 byte | 0, 1, 2, 3, or 4 bytes | 0, 1, 2, 3, or 4 bytes |
 ```
+
+転送命令では、転送元が右側、転送先の左側に来る。
+
+```
+    mov   rax, 1234567890          ; rax = 1234567890
+    mov   rax, [rsi + rdi * 4]     ; rax = Memory[rsi + rdi * 4]
+    mov   rax, rbx                 ; rax = rbx
+    mov   [rsi + rdi * 4], rax     ; Memory[rsi + rdi * 4] = rax
+```
+
+演算命令では、左側に結果が格納される。
+
+```
+    add   rax, 1234567890          ; rax = rax + 1234567890
+    add   rax, [rsi + rdi * 4]     ; rax = rax + Memory[rsi + rdi * 4]
+    add   rax, rbx                 ; rax = rax + rbx
+    add   [rsi + rdi * 4], rax     ; Memory[rsi + rdi * 4] = Memory[rsi + rdi * 4] + rax
+```
+
+
+メモリアドレスは、`ベースレジスタ + インデックスレジスタ * スケール + 定数`という形式で指定することができる。
+
 ## Useful Resources
 
 - [x86_64 機械語入門](https://tanakamura.github.io/pllp/docs/x8664_language.html)
