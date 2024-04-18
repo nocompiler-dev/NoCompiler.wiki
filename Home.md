@@ -58,6 +58,10 @@ field |mod| reg | r/m
 rex   |   | r   | b
 ```
 
+- reg
+
+オペランドのレジスタを指定する3ビットのフィールド。R8からR15のレジスタを指定する場合は、REXプレフィックスのRフィールドの指定が必要となる。
+
 ## Useful Resources
 
 - [x86_64 機械語入門](https://tanakamura.github.io/pllp/docs/x8664_language.html)
