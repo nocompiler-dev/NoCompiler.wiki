@@ -78,7 +78,25 @@ rex   |  b  |  r  |   |
 
 modフィールドの2ビット、r/mフィールドの3ビット、REXプレフィックスのBフィールドの1ビットの合計6ビットを用いて、64種類のアドレッシングモードの指定を行う。
 
-
+|     |                |     mod       |  mod           |     |
+|-----|----------------|---------------|----------------|-----|
+|     | 00             | 01            | 10             | 11  |
+| 000 | [RAX]          | [RAX + disp8] | [RAX + disp32] | RAX |
+| 001 | [RCX]          | [RCX + disp8] | [RCX + disp32] | RCX |
+| 010 | [RDX]          | [RDX + disp8] | [RDX + disp32] | RDX |
+| 011 | [RBX]          | [RBX + disp8] | [RBX + disp32] | RBX |
+| 100 | [SIB]          | [SIB + disp8] | [SIB + disp32] | RSP |
+| 101 | [RIP + disp32] | [RBP + disp8] | [RBP+ disp32]  | RBP |
+| 110 | [RSI]          | [RSI + disp8] | [RSI + disp32] | RSI |
+| 111 | [RDI]          | [RDI + disp8] | [RDI + disp32] | RDI |
+| 000 | [R8]           | [R8 + disp8]  | [R8 + disp32]  | R8  |
+| 001 | [R9]           | [R9 + disp8]  | [R9+ disp32]   | R9  |
+| 010 | [R10]          | [R10 + disp8] | [R10 + disp32] | R10 |
+| 011 | [R11]          | [R11 + disp8] | [R11 + disp32] | R11 |
+| 100 | [SIB]          | [SIB + disp8] | [SIB + disp32] | R12 |
+| 101 | [RIP + disp32] | [R13 + disp8] | [R13+ disp32]  | R13 |
+| 110 | [R14]          | [R14 + disp8] | [R14 + disp32] | R14 |
+| 111 | [R15]          | [R15 + disp8] | [R15 + disp32] | R15 |
 
 ## Useful Resources
 
