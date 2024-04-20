@@ -74,6 +74,12 @@ rex   |  b  |  r  |   |
 | 110 | RSI | R14 |
 | 111 | RDI | R15 |
 
+- modとr/m
+
+modフィールドの2ビット、r/mフィールドの3ビット、REXプレフィックスのBフィールドの1ビットの合計6ビットを用いて、64種類のアドレッシングモードの指定を行う。
+
+
+
 ## Useful Resources
 
 - [x86_64 機械語入門](https://tanakamura.github.io/pllp/docs/x8664_language.html)
