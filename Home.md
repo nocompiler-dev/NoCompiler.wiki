@@ -1,5 +1,7 @@
 Welcome to the MyDisassembler wiki!
 
+## 命令のフォーマット
+
 x86-64の命令は一般的に以下のような構成となっている。
 
 ```
@@ -187,8 +189,74 @@ indexは、インデックスレジスタを指定する3bitのフィールド�
 |10 | 4 |
 |11 | 8 |
 
+## 各命令の概要
+
+### データ転送命令
+
+| ニーモニック | 命令の動作 |
+|-------------|-----------|
+| MOV | データ転送 |
+| CBW / CWDE / CDQE | rAX レジスタを2倍のビット数に符号拡張 |
+| CWD / CDQ / CQO | rAX レジスタを rDX:rAX レジスタに符号拡張 |
+| MOVSX | 符号拡張と転送 |
+| MOVZX | ゼロ拡張と転送 |
+| LEA | 実効アドレスのレジスタへのロード |
+| BSWAP | エンディアン変更 |
+| XCHG | データ交換 |
+| NOP | 何もしない |
+
+### 演算命令
+
+| ニーモニック | 命令の動作 |
+|-------------|-----------|
+| ADD | 整数加算 |
+| ADC | キャリーを含む整数加算 |
+| SUB | 整数減算 |
+| SBB | キャリー（ボロー）を含む整数減算 |
+| INC | 1 の加算 |
+| DEC | 1 の減算 |
+| NEG | 2の補数（正負の反転）|
+| AND | ビット毎の論理積 |
+| OR | ビット毎の論理和 |
+| XOR | ビット毎の排他的論理和 |
+| NOT | ビットの反転（1の補数）|
+| MUL | 符号無し整数乗算 |
+| IMUL | 符号付き数の整数乗算 |
+| DIV | 符号無し整数除算 |
+| IDIV | 符号付き数の整数除算 |
+| CMP | 減算による比較 |
+| TEST | ビット毎の論理積による比較 |
+
+### シフト/ローテイト命令
+
 ## Useful Resources
 
 - [x86_64 機械語入門](https://tanakamura.github.io/pllp/docs/x8664_language.html)
 - [x86 アセンブリ言語](https://doomo.main.jp/x86asm/%E3%82%A2%E3%82%BB%E3%83%B3%E3%83%96%E3%83%A9%E5%85%A5%E9%96%80.htm)
-- [Linux で64bitアセンブリプログラミング](https://www.mztn.org/lxasm64/amd00.html)
+- [Linux で64bitアセンブリプログラミング](https://www.mztn.org/lxasm64/amd00.html)ニーモニック	命令の動作
+[MOV](https://www.mztn.org/lxasm64/amd07_mov.html#mov)	データ転送
+[CBW / CWDE / CDQE](https://www.mztn.org/lxasm64/amd07_mov.html#cbw)	rAX レジスタを2倍のビット数に符号拡張
+[CWD / CDQ / CQO](https://www.mztn.org/lxasm64/amd07_mov.html#cwd)	rAX レジスタを rDX:rAX レジスタに符号拡張
+[MOVSX](https://www.mztn.org/lxasm64/amd07_mov.html#movsx)	符号拡張と転送
+[MOVZX](https://www.mztn.org/lxasm64/amd07_mov.html#movzx)	ゼロ拡張と転送
+[LEA](https://www.mztn.org/lxasm64/amd07_mov.html#lea)	実効アドレスのレジスタへのロード
+[BSWAP](https://www.mztn.org/lxasm64/amd07_mov.html#bswap)	エンディアン変更
+[XCHG](https://www.mztn.org/lxasm64/amd07_mov.html#xchg)	データ交換
+[NOP](https://www.mztn.org/lxasm64/amd07_mov.html#nop)	何もしないニーモニック	命令の動作
+[ADD](https://www.mztn.org/lxasm64/amd08_calc.html#add)	整数加算
+[ADC](https://www.mztn.org/lxasm64/amd08_calc.html#adc)	キャリーを含む整数加算
+[SUB](https://www.mztn.org/lxasm64/amd08_calc.html#sub)	整数減算
+[SBB](https://www.mztn.org/lxasm64/amd08_calc.html#sbb)	キャリー（ボロー）を含む整数減算
+[INC](https://www.mztn.org/lxasm64/amd08_calc.html#inc)	1 の加算
+[DEC](https://www.mztn.org/lxasm64/amd08_calc.html#dec)	1 の減算
+[NEG](https://www.mztn.org/lxasm64/amd08_calc.html#neg)	2の補数（正負の反転）
+[AND](https://www.mztn.org/lxasm64/amd08_calc.html#and)	ビット毎の論理積
+[OR](https://www.mztn.org/lxasm64/amd08_calc.html#or)	ビット毎の論理和
+[XOR](https://www.mztn.org/lxasm64/amd08_calc.html#xor)	ビット毎の排他的論理和
+[NOT](https://www.mztn.org/lxasm64/amd08_calc.html#not)	ビットの反転（1の補数）
+[MUL](https://www.mztn.org/lxasm64/amd08_calc.html#mul)	符号無し整数乗算
+[IMUL](https://www.mztn.org/lxasm64/amd08_calc.html#imul)	符号付き数の整数乗算
+[DIV](https://www.mztn.org/lxasm64/amd08_calc.html#div)	符号無し整数除算
+[IDIV](https://www.mztn.org/lxasm64/amd08_calc.html#idiv)	符号付き数の整数除算
+[CMP](https://www.mztn.org/lxasm64/amd08_calc.html#cmp)	減算による比較
+[TEST](https://www.mztn.org/lxasm64/amd08_calc.html#test)	ビット毎の論理積による比較
